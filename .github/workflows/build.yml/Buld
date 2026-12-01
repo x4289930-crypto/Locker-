@@ -1,0 +1,17 @@
+name: Build Windows EXE
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+      - name: Build
+        run: |
+          cl /O2 /std:c++17 /EHsc /MT /D_UNICODE /DUNICODE locker.cpp /link /SUBSYSTEM:WINDOWS /OUT:RealLocker.exe bcrypt.lib shlwapi.lib advapi32.lib shell32.lib user32.lib gdi32.lib
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RealLocker
+          path: RealLocker.exe
