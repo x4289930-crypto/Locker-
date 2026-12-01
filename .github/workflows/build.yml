@@ -6,16 +6,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       
-      - name: Setup MinGW
-        run: |
-          choco install mingw -y
-          
-      - name: Build with MinGW
-        run: |
-          g++ -O2 -std=c++17 -municode -mwindows locker.cpp -o RealLocker.exe -lbcrypt -lshlwapi -ladvapi32 -lshell32 -luser32 -lgdi32 -static-libgcc -static-libstdc++ -static
-          
+      - name: Configure CMake
+        run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=Release
+        
+      - name: Build
+        run: cmake --build ${{github.workspace}}/build --config Release
+        
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: RealLocker
-          path: RealLocker.exe
+          path: build/Release/RealLocker.exe
