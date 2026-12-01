@@ -5,11 +5,15 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Setup MSVC
-        uses: ilammy/msvc-dev-cmd@v1
-      - name: Build
+      
+      - name: Setup MinGW
         run: |
-          cl /O2 /std:c++17 /EHsc /MT /D_UNICODE /DUNICODE locker.cpp /link /SUBSYSTEM:WINDOWS /OUT:RealLocker.exe bcrypt.lib shlwapi.lib advapi32.lib shell32.lib user32.lib gdi32.lib
+          choco install mingw -y
+          
+      - name: Build with MinGW
+        run: |
+          g++ -O2 -std=c++17 -municode -mwindows locker.cpp -o RealLocker.exe -lbcrypt -lshlwapi -ladvapi32 -lshell32 -luser32 -lgdi32 -static-libgcc -static-libstdc++ -static
+          
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
