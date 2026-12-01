@@ -5,19 +5,11 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      
-      - name: Setup MSYS2
-        uses: msys2/setup-msys2@v2
-        with:
-          msystem: MINGW64
-          update: true
-          install: mingw-w64-x86_64-gcc
-          
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
       - name: Build
-        shell: msys2 {0}
-        run: |
-          x86_64-w64-mingw32-g++ -O2 -std=c++17 -municode -mwindows locker.cpp -o RealLocker.exe -lbcrypt -lshlwapi -ladvapi32 -lshell32 -luser32 -lgdi32 -static-libgcc -static-libstdc++ -static
-          
+        shell: cmd
+        run: cl /O2 /std:c++17 /EHsc /MT /D_UNICODE /DUNICODE locker.cpp /link /SUBSYSTEM:WINDOWS /OUT:RealLocker.exe user32.lib gdi32.lib shell32.lib advapi32.lib
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
