@@ -1,4 +1,4 @@
-// language: C++, file: locker.cpp, target: Windows 11, MSVC
+ // language: C++, file: locker.cpp, target: Windows 11, MSVC
 
 #define _WIN32_WINNT 0x0601
 #define WIN32_LEAN_AND_MEAN
