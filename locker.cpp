@@ -574,4 +574,7 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, LPWSTR, int) {
         }
     }).detach();
 
-    WNDCLASSW wc = {0}; wc.lpfnWndProc = WndProc; wc.hInstance = hInst; wc.hCursor = LoadCursor(nullptr, IDC_ARROW); wc.lpszClass
+    WNDCLASSW wc = {0}; 
+    wc.lpfnWndProc = WndProc; 
+    wc.hInstance = hInst; 
+    wc.hCursor = LoadCursor(nullptr, IDC_ARROW
