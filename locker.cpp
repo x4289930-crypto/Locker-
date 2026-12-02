@@ -409,7 +409,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     }
     return DefWindowProcW(h, m, w, l);
 }
-
+}
 int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, LPWSTR, int) {
     CreateMutexW(nullptr, TRUE, L"BiomMutex");
     if (GetLastError() == ERROR_ALREADY_EXISTS) return 0;
